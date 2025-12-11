@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Помощник быстрых черновиков писем</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="container">
+    <div style="margin-bottom:12px;">
+      <h1>Помощник быстрых черновиков писем</h1>
+      <p>Повторяющиеся ответы быстрее: выбирайте шаблон, генерируйте черновик, храните и копируйте последние варианты.</p>
+      <div class="meta">
+        <span class="badge">Один HTML</span>
+        <span class="badge">Локальное хранение</span>
+        <span class="badge">AI: при проектировании текстов и логики</span>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>1) Ввод исходного текста</h2>
+        <textarea id="sourceInput" placeholder="Вставьте текст письма или основные пункты."></textarea>
+        <div class="row" style="margin-top:8px;">
+          <button class="btn" id="loadSample">Загрузить пример</button>
+          <button class="btn" id="clearInput">Очистить</button>
+        </div>
+        <div class="divider"></div>
+        <h2>2) Выбор шаблона</h2>
+        <div class="row" id="templateRow">
+          <button class="pill" data-template="thanks">Благодарность/принятие</button>
+          <button class="pill" data-template="meeting">Предложить встречу</button>
+          <button class="pill" data-template="decline">Вежливый отказ</button>
+          <button class="pill" data-template="followup">Фоллоу‑ап/напоминание</button>
+          <button class="pill" data-template="info">Запрос информации</button>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn secondary" id="suggestBtn">Рекомендация по тексту</button>
+          <span id="suggestion" class="small">Нажмите «Рекомендация» для авто‑выбора</span>
+        </div>
+        <div class="divider"></div>
+        <div class="row">
+          <button class="btn primary" id="generateBtn">Сгенерировать черновик</button>
+          <span class="small">Шаг: исходный текст → шаблон → генерация.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Сгенерированный черновик</h2>
+        <textarea id="draftOutput" readonly placeholder="Здесь появится результат."></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn primary" id="copyBtn">Копировать</button>
+          <span class="small" id="saveHint">Последние 5 черновиков сохраняются локально</span>
+        </div>
+        <div class="divider"></div>
+        <h2>Последние черновики (5)</h2>
+        <ul class="list" id="recentList"></ul>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:16px;">
+      <div class="card">
+        <h2>Добавить/редактировать шаблон</h2>
+        <div class="row" style="align-items:flex-end;">
+          <div style="flex:1; min-width:140px;">
+            <label class="small">Выбор шаблона (базовый/кастом)</label>
+            <select id="tplSelect">
+              <option value="">(Не выбрано)</option>
+            </select>
+          </div>
+          <button class="btn" id="tplLoadCurrent">Загрузить выбранный</button>
+          <button class="btn" id="tplReset">Новый</button>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="small">ID шаблона (a-z, 0-9, -, _)</label>
+          <input type="text" id="tplId" placeholder="например: quick-follow" />
+        </div>
+        <div style="margin-top:10px;">
+          <label class="small">Отображаемое имя</label>
+          <input type="text" id="tplLabel" placeholder="например: Быстрый follow-up" />
+        </div>
+        <div style="margin-top:10px;">
+          <label class="small">Текст ({{summary}} будет заменён на краткое резюме)</label>
+          <textarea id="tplBody" style="min-height:140px;" placeholder="например: Добрый день. {{summary}}\nБуду признателен за обратную связь."></textarea>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="small">Ключевые слова (через запятую, для выбора/рекомендаций)</label>
+          <input type="text" id="tplKeywords" placeholder="follow,напомнить,подтвердить" />
+        </div>
+        <p class="small">Базовый шаблон можно загрузить и сохранить под тем же ID — он станет кастомным сразу.</p>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn primary" id="tplSave">Сохранить (добавить/перезаписать)</button>
+          <button class="btn secondary" id="tplDelete">Удалить (кастом)</button>
+        </div>
+      </div>
+      <!-- Блок обмена (экспорт/импорт) скрыт -->
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Готово</div>
+  <script src="./app.js"></script>
+</body>
+</html>
+
